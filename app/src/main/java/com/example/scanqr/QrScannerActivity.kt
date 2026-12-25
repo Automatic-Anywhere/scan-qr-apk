@@ -14,11 +14,16 @@ import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.lifecycleScope
+import com.example.scanqr.data.QrHistory
+import com.example.scanqr.data.QrHistoryDatabase
 import com.example.scanqr.databinding.ActivityQrScannerBinding
 import com.google.mlkit.vision.barcode.BarcodeScannerOptions
 import com.google.mlkit.vision.barcode.BarcodeScanning
 import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.common.InputImage
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
@@ -123,7 +128,7 @@ class QrScannerActivity : AppCompatActivity() {
                     if (!rawValue.isNullOrEmpty()) {
                         isScanned = true
                         runOnUiThread {
-                            showResult(rawValue)
+                            saveAndShow(rawValue)
                         }
                     }
                 }
@@ -136,7 +141,12 @@ class QrScannerActivity : AppCompatActivity() {
             }
     }
 
-    private fun showResult(content: String) {
+    private fun saveAndShow(content: String) {
+        val db = QrHistoryDatabase.getInstance(this)
+        lifecycleScope.launch {
+            db.qrHistoryDao().insert(QrHistory(content = content, source = "camera"))
+        }
+
         val intent = Intent(this, ResultActivity::class.java).apply {
             putExtra("QR_CONTENT", content)
         }
