@@ -6,4 +6,11 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <color name="gradient_start">#6366F1</color>
+    <color name="gradient_end">#0EA5E9</color>
+    <color name="bg_screen">#F8FAFC</color>
+    <color name="text_primary">#1E293B</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="accent_green">#3DDC84</color>
 </resources>
