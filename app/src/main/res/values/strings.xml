@@ -1,13 +1,31 @@
 <resources>
     <string name="app_name">Scan QR</string>
     <string name="subtitle">Quét mã QR nhanh chóng</string>
-    <string name="btn_scan">Bắt đầu quét QR</string>
+
+    <!-- Main -->
+    <string name="btn_scan">Quét mã QR</string>
+    <string name="scan_desc">Dùng camera để quét trực tiếp</string>
+    <string name="btn_upload">Chọn ảnh từ thư viện</string>
+    <string name="upload_desc">Quét QR từ ảnh có sẵn</string>
+    <string name="btn_history">Lịch sử quét</string>
+    <string name="history_desc">Xem các mã đã quét</string>
+
+    <!-- Scanner -->
+    <string name="scan_title">Quét mã QR</string>
     <string name="hint_scan">Đưa mã QR vào khung</string>
     <string name="btn_close">Đóng</string>
     <string name="frame_desc">Khung quét QR</string>
+
+    <!-- Result -->
     <string name="result_title">Kết quả quét</string>
+    <string name="type_default">📝 Văn bản</string>
     <string name="btn_copy">Copy nội dung</string>
     <string name="btn_open">Mở liên kết</string>
     <string name="btn_scan_again">Quét lại</string>
     <string name="btn_back">Quay lại</string>
+
+    <!-- History -->
+    <string name="history_title">Lịch sử quét</string>
+    <string name="history_empty">Chưa có lịch sử quét nào</string>
+    <string name="btn_clear_all">Xoá tất cả</string>
 </resources>
