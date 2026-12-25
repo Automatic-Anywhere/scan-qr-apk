@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="260dp"
+    android:height="260dp"
+    android:viewportWidth="260"
+    android:viewportHeight="260">
+
+    <!-- 4 góc bo tròn màu trắng -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M20,4 Q4,4 4,20 L4,60 L10,60 L10,20 Q10,10 20,10 L60,10 L60,4 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M240,4 Q256,4 256,20 L256,60 L250,60 L250,20 Q250,10 240,10 L200,10 L200,4 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M20,256 Q4,256 4,240 L4,200 L10,200 L10,240 Q10,250 20,250 L60,250 L60,256 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M240,256 Q256,256 256,240 L256,200 L250,200 L250,240 Q250,250 240,250 L200,250 L200,256 Z" />
+</vector>
