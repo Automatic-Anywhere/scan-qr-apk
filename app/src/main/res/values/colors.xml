@@ -13,4 +13,6 @@
     <color name="text_primary">#1E293B</color>
     <color name="text_secondary">#64748B</color>
     <color name="accent_green">#3DDC84</color>
+
+    <color name="ic_launcher_background">#6366F1</color>
 </resources>
