@@ -12,18 +12,38 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_gradient_header"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:paddingTop="48dp"
-        android:paddingBottom="28dp">
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="44dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="20dp">
 
+        <!-- Nút Back -->
+        <ImageButton
+            android:id="@+id/btnTopBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="@string/btn_back"
+            android:src="@drawable/ic_back"
+            app:tint="#FFFFFF" />
+
+        <!-- Tiêu đề căn giữa -->
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
             android:text="@string/result_title"
             android:textColor="#FFFFFF"
-            android:textSize="22sp"
+            android:textSize="20sp"
             android:textStyle="bold" />
+
+        <!-- Spacer để tiêu đề thật sự căn giữa -->
+        <View
+            android:layout_width="40dp"
+            android:layout_height="40dp" />
     </LinearLayout>
 
     <!-- Nội dung -->
@@ -98,8 +118,7 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="10dp"
-            android:text="@string/btn_scan_again"
-            android:textColor="#000000"
+            android:text="@string/btn_back"
             android:textSize="15sp"
             app:backgroundTint="#3DDC84"
             app:cornerRadius="14dp" />
