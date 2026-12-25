@@ -24,7 +24,6 @@ class ResultActivity : AppCompatActivity() {
 
         binding.tvResult.text = qrContent
 
-        // Hiển thị loại nội dung
         binding.tvType.text = when {
             qrContent.startsWith("http://") || qrContent.startsWith("https://") -> "🔗 Liên kết"
             qrContent.startsWith("WIFI:") -> "📶 Mạng WiFi"
@@ -33,6 +32,9 @@ class ResultActivity : AppCompatActivity() {
             qrContent.startsWith("BEGIN:VCARD") -> "👤 Danh bạ"
             else -> "📝 Văn bản"
         }
+
+        // Nút Back trên header
+        binding.btnTopBack.setOnClickListener { finish() }  // ✨ THÊM MỚI
 
         binding.btnCopy.setOnClickListener {
             val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
@@ -52,6 +54,7 @@ class ResultActivity : AppCompatActivity() {
             }
         }
 
+        // Nút "Quay lại" dưới cùng
         binding.btnScanAgain.setOnClickListener {
             finish()
         }
