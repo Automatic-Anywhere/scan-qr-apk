@@ -24,6 +24,16 @@ class ResultActivity : AppCompatActivity() {
 
         binding.tvResult.text = qrContent
 
+        // Hiển thị loại nội dung
+        binding.tvType.text = when {
+            qrContent.startsWith("http://") || qrContent.startsWith("https://") -> "🔗 Liên kết"
+            qrContent.startsWith("WIFI:") -> "📶 Mạng WiFi"
+            qrContent.startsWith("tel:") -> "📞 Số điện thoại"
+            qrContent.startsWith("mailto:") -> "✉️ Email"
+            qrContent.startsWith("BEGIN:VCARD") -> "👤 Danh bạ"
+            else -> "📝 Văn bản"
+        }
+
         binding.btnCopy.setOnClickListener {
             val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
             clipboard.setPrimaryClip(ClipData.newPlainText("QR", qrContent))
@@ -31,20 +41,19 @@ class ResultActivity : AppCompatActivity() {
         }
 
         binding.btnOpen.setOnClickListener {
-            try {
-                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(qrContent))
-                startActivity(intent)
-            } catch (e: Exception) {
-                Toast.makeText(this, "Không thể mở liên kết", Toast.LENGTH_SHORT).show()
+            if (qrContent.startsWith("http://") || qrContent.startsWith("https://")) {
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(qrContent)))
+                } catch (e: Exception) {
+                    Toast.makeText(this, "Không thể mở liên kết", Toast.LENGTH_SHORT).show()
+                }
+            } else {
+                Toast.makeText(this, "Nội dung không phải là liên kết", Toast.LENGTH_SHORT).show()
             }
         }
 
         binding.btnScanAgain.setOnClickListener {
-            val intent = Intent(this, QrScannerActivity::class.java)
-            startActivity(intent)
             finish()
         }
-
-        binding.btnBack.setOnClickListener { finish() }
     }
 }
