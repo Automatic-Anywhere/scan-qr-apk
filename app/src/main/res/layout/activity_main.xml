@@ -19,14 +19,25 @@
             android:background="@drawable/bg_gradient_header"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingTop="64dp"
-            android:paddingBottom="48dp">
+            android:paddingTop="56dp"
+            android:paddingBottom="44dp">
 
-            <ImageView
-                android:layout_width="72dp"
-                android:layout_height="72dp"
-                android:src="@drawable/ic_qr_icon"
-                app:tint="#FFFFFF" />
+            <!-- Logo trong vòng tròn trắng -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="104dp"
+                android:layout_height="104dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="52dp"
+                app:cardElevation="8dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="8dp"
+                    android:contentDescription="@string/app_name"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/logo" />
+            </androidx.cardview.widget.CardView>
 
             <TextView
                 android:layout_width="wrap_content"
